@@ -172,7 +172,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
                 border: 2px dotted rgba(0, 0, 0, 1.0);
                 border-radius: 50%;
                 background: none;
-                color: rgba(64, 64, 64, ${currentConfig.opacity});
+                color: rgba(128, 128, 128, ${currentConfig.opacity});
                 font-size: ${Math.max(12, Math.round(size * 0.44))}px;
                 line-height: 1;
                 cursor: pointer;
@@ -202,7 +202,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
                 align-items: center;
                 justify-content: center;
                 cursor: grab;
-                color: rgba(64, 64, 64, ${currentConfig.opacity});
+                color: rgba(128, 128, 128, ${currentConfig.opacity});
                 font-size: 10px;
                 letter-spacing: 2px;
             }
