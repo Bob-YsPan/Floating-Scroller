@@ -169,7 +169,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
                 border: 2px dotted rgba(0, 0, 0, 1.0);
                 border-radius: 50%;
                 background: none;
-                color: rgba(0, 0, 0, ${currentConfig.opacity});
+                color: rgba(64, 64, 64, ${currentConfig.opacity});
                 font-size: ${Math.max(12, Math.round(size * 0.44))}px;
                 line-height: 1;
                 cursor: pointer;
@@ -199,7 +199,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
                 align-items: center;
                 justify-content: center;
                 cursor: grab;
-                color: rgba(0, 0, 0, ${currentConfig.opacity});
+                color: rgba(64, 64, 64, ${currentConfig.opacity});
                 font-size: 10px;
                 letter-spacing: 2px;
             }
@@ -272,6 +272,8 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     // 初次載入設定
     chrome.storage.local.get(DEFAULTS, (items) => {
         applyConfig(items);
+        // 避免重載得到放大版的
+        updateViewportPosition();
     });
 
     // 監聽設定頁或點擊圖示引起的變更（免重整即時生效）
