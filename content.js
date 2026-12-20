@@ -1,4 +1,7 @@
 /*
+Scrolling Extension By Bob Pan
+Co-developing with Google Gemini
+
 SVG Credits:
 # Double up by bytedance
 Source: https://www.svgrepo.com/svg/387410/double-up/
@@ -41,6 +44,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
 
     let currentConfig = { ...DEFAULTS };
     let scroll_parm = DEFAULTS.smoothScroll;
+    let panelTopRatio = 0.5; // 記錄面板相對於可視螢幕高度的垂直比例（預設 50% 置中）
 
     // 建立 Shadow DOM
     const host = document.createElement('div');
@@ -85,6 +89,39 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
 
     shadow.appendChild(style);
     shadow.appendChild(panel);
+
+    function updateViewportPosition() {
+        const vv = window.visualViewport;
+        if (!vv) return;
+
+        const scale = vv.scale || 1;
+        const invScale = 1 / scale; // 反向縮放，抵銷手機雙指放大
+
+        // 計算面板貼在目前「眼睛看得到的螢幕」的座標
+        const margin = 12 * invScale;
+        const panelX = currentConfig.side === 'left'
+            ? vv.offsetLeft + margin
+            : vv.offsetLeft + vv.width - margin;
+
+        const panelY = vv.offsetTop + vv.height * panelTopRatio;
+
+        // 使用 transform 固定尺寸與對齊基準點
+        host.style.left = `${panelX}px`;
+        host.style.right = 'auto';
+        host.style.top = `${panelY}px`;
+
+        // 靠右時以右側中點為基準，靠左時以左側中點為基準
+        const translateX = currentConfig.side === 'left' ? '0%' : '-100%';
+        host.style.transformOrigin = currentConfig.side === 'left' ? 'left center' : 'right center';
+        host.style.transform = `translate(${translateX}, -50%) scale(${invScale})`;
+    }
+
+    // 綁定視窗變化與手機雙指縮放事件
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', updateViewportPosition);
+        window.visualViewport.addEventListener('scroll', updateViewportPosition);
+    }
+    window.addEventListener('resize', updateViewportPosition);
 
     // 依據設定動態更新 CSS 與顯示狀態
     function applyConfig(cfg) {
@@ -252,7 +289,10 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
         const docScroller = document.scrollingElement || document.documentElement;
         if (docScroller.scrollHeight > window.innerHeight + 50) return window;
 
-        const centerEl = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+        const vv = window.visualViewport;
+        const centerX = vv ? vv.width / 2 : window.innerWidth / 2;
+        const centerY = vv ? vv.height / 2 : window.innerHeight / 2;
+        const centerEl = document.elementFromPoint(centerX, centerY);
         let el = centerEl;
         while (el && el !== document.body && el !== document.documentElement) {
             const s = window.getComputedStyle(el);
@@ -267,7 +307,9 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     function performScroll(direction) {
         const target = getScrollTarget();
         const isWindow = target === window;
-        const viewportHeight = isWindow ? window.innerHeight : target.clientHeight;
+        // 優先使用實際可視高度
+        const vvHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const viewportHeight = isWindow ? vvHeight : target.clientHeight;
         const scrollStep = Math.round(viewportHeight * (currentConfig.scrollRatio / 100));
 
         if (direction === 'up') {
@@ -293,22 +335,22 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     const handle = panel.querySelector('.drag-handle');
     let isDragging = false;
     let startY = 0;
-    let startTop = 0;
+    let startRatio = 0.5;
 
     handle.addEventListener('pointerdown', (e) => {
         isDragging = true;
         startY = e.clientY;
-        startTop = host.getBoundingClientRect().top;
-        host.style.transform = 'none';
-        host.style.top = `${startTop}px`;
+        startRatio = panelTopRatio;
         handle.setPointerCapture(e.pointerId);
     });
 
     handle.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
-        const deltaY = e.clientY - startY;
-        const newTop = Math.max(10, Math.min(window.innerHeight - host.offsetHeight - 10, startTop + deltaY));
-        host.style.top = `${newTop}px`;
+        const vvHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const deltaRatio = (e.clientY - startY) / vvHeight;
+        // 限制面板不超出上下邊緣
+        panelTopRatio = Math.max(0.08, Math.min(0.92, startRatio + deltaRatio));
+        updateViewportPosition();
     });
 
     handle.addEventListener('pointerup', (e) => {
