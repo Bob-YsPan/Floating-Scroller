@@ -45,7 +45,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     // 建立 Shadow DOM
     const host = document.createElement('div');
     host.id = 'floating-scroll-panel-host';
-    host.style.cssText = 'position: fixed; top: 50%; transform: translateY(-50%); z-index: 2147483647; touch-action: none;';
+    host.style.cssText = 'position: fixed; top: 50%; transform: translateY(-50%); z-index: 2147483647; touch-action: none; display: none';
     document.documentElement.appendChild(host);
 
     const shadow = host.attachShadow({ mode: 'open' });
@@ -53,30 +53,30 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     const panel = document.createElement('div');
     panel.className = 'panel';
     panel.innerHTML = `
-    <div class="drag-handle" title="Drag to Move"><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" id="svgrepo-532939">
+    <div class="drag-handle" title="Drag to Move"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" id="svgrepo-532939">
     <path d="M18 12H18.01M12 12H12.01M6 12H6.01M13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12ZM19 12C19 12.5523 18.5523 13 18 13C17.4477 13 17 12.5523 17 12C17 11.4477 17.4477 11 18 11C18.5523 11 19 11.4477 19 12ZM7 12C7 12.5523 6.55228 13 6 13C5.44772 13 5 12.5523 5 12C5 11.4477 5.44772 11 6 11C6.55228 11 7 11.4477 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol></svg>
     <svg aria-hidden="true"><use href="#svgrepo-532939" /></svg></div>
 
-    <button class="btn" id="btn-top" title="To Top"><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-387410">
+    <button class="btn" id="btn-top" title="To Top"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-387410">
     <path d="M12 24L24 12L36 24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M12 36L24 24L36 36" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol></svg>
     <svg aria-hidden="true"><use href="#svgrepo-387410" /></svg></button>
 
-    <button class="btn" id="btn-up" title="Upward"><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386899">
+    <button class="btn" id="btn-up" title="Upward"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386899">
     <path d="M24 6L24 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M12 18L24 6L36 18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol></svg>
     <svg aria-hidden="true"><use href="#svgrepo-386899" /></svg></button>
 
-    <button class="btn" id="btn-down" title="Downward"><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386891">
+    <button class="btn" id="btn-down" title="Downward"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386891">
     <path d="M24 42L24 6" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M36 30L24 42L12 30" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol></svg>
     <svg aria-hidden="true"><use href="#svgrepo-386891" /></svg></button>
 
-    <button class="btn" id="btn-bottom" title="To Bottom"><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-387406">
+    <button class="btn" id="btn-bottom" title="To Bottom"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-387406">
     <path d="M36 12L24 24L12 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M36 24L24 36L12 24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol></svg>
@@ -122,6 +122,9 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
                 border: 2px dotted rgba(0, 0, 0, 1.0);
                 user-select: none;
                 -webkit-user-select: none;
+            }
+            .hidden-symbol {
+                display: none !important;
             }
             .btn {
                 width: ${size}px;
@@ -178,6 +181,9 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
                 border-radius: 24px;
                 user-select: none;
                 -webkit-user-select: none;
+            }
+            .hidden-symbol {
+                display: none !important;
             }
             .btn {
                 width: ${size}px;
