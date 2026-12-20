@@ -68,13 +68,13 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     </symbol></svg>
     <svg aria-hidden="true"><use href="#svgrepo-387410" /></svg></button>
 
-    <button class="btn" id="btn-up" title="Upward"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386899">
+    <button class="btn" id="btn-up" title="Scroll Up"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386899">
     <path d="M24 6L24 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M12 18L24 6L36 18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol></svg>
     <svg aria-hidden="true"><use href="#svgrepo-386899" /></svg></button>
 
-    <button class="btn" id="btn-down" title="Downward"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386891">
+    <button class="btn" id="btn-down" title="Scroll Down"><svg xmlns="http://www.w3.org/2000/svg" class="hidden-symbol"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-386891">
     <path d="M24 42L24 6" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M36 30L24 42L12 30" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol></svg>
@@ -91,29 +91,31 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     shadow.appendChild(panel);
 
     function updateViewportPosition() {
-        const vv = window.visualViewport;
-        if (!vv) return;
+        requestAnimationFrame(() => {
+            const vv = window.visualViewport;
+            if (!vv) return;
 
-        const scale = vv.scale || 1;
-        const invScale = 1 / scale; // 反向縮放，抵銷手機雙指放大
+            const scale = vv.scale || 1;
+            const invScale = 1 / scale; // 反向縮放，抵銷手機雙指放大
 
-        // 計算面板貼在目前「眼睛看得到的螢幕」的座標
-        const margin = 12 * invScale;
-        const panelX = currentConfig.side === 'left'
-            ? vv.offsetLeft + margin
-            : vv.offsetLeft + vv.width - margin;
+            // 計算面板貼在目前「眼睛看得到的螢幕」的座標
+            const margin = 12 * invScale;
+            const panelX = currentConfig.side === 'left'
+                ? vv.offsetLeft + margin
+                : vv.offsetLeft + vv.width - margin;
 
-        const panelY = vv.offsetTop + vv.height * panelTopRatio;
+            const panelY = vv.offsetTop + vv.height * panelTopRatio;
 
-        // 使用 transform 固定尺寸與對齊基準點
-        host.style.left = `${panelX}px`;
-        host.style.right = 'auto';
-        host.style.top = `${panelY}px`;
+            // 使用 transform 固定尺寸與對齊基準點
+            host.style.left = `${panelX}px`;
+            host.style.right = 'auto';
+            host.style.top = `${panelY}px`;
 
-        // 靠右時以右側中點為基準，靠左時以左側中點為基準
-        const translateX = currentConfig.side === 'left' ? '0%' : '-100%';
-        host.style.transformOrigin = currentConfig.side === 'left' ? 'left center' : 'right center';
-        host.style.transform = `translate(${translateX}, -50%) scale(${invScale})`;
+            // 靠右時以右側中點為基準，靠左時以左側中點為基準
+            const translateX = currentConfig.side === 'left' ? '0%' : '-100%';
+            host.style.transformOrigin = currentConfig.side === 'left' ? 'left center' : 'right center';
+            host.style.transform = `translate(${translateX}, -50%) scale(${invScale})`;
+        });
     }
 
     // 綁定視窗變化與手機雙指縮放事件
@@ -121,6 +123,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
         window.visualViewport.addEventListener('resize', updateViewportPosition);
         window.visualViewport.addEventListener('scroll', updateViewportPosition);
     }
+    window.addEventListener('scroll', updateViewportPosition, { passive: true });
     window.addEventListener('resize', updateViewportPosition);
 
     // 依據設定動態更新 CSS 與顯示狀態
@@ -360,4 +363,28 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
         isDragging = false;
         handle.releasePointerCapture(e.pointerId);
     });
+
+    // Uncomment for Debug
+    // function debugViewportPosition(eventName) {
+    //     const vv = window.visualViewport;
+
+    //     console.log(`[${eventName}]`, {
+    //         scrollY: window.scrollY,
+    //         offsetTop: vv?.offsetTop,
+    //         pageTop: vv?.pageTop,
+    //         height: vv?.height,
+    //         scale: vv?.scale
+    //     });
+    // }
+
+    // window.addEventListener('scroll', () => {
+    //     debugViewportPosition('window scroll');
+    // });
+
+    // if (window.visualViewport) {
+    //     window.visualViewport.addEventListener('scroll', () => {
+    //         debugViewportPosition('visualViewport scroll');
+    //     });
+    // }
+
 })();
