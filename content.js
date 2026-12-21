@@ -49,7 +49,7 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
     // 建立 Shadow DOM
     const host = document.createElement('div');
     host.id = 'floating-scroll-panel-host';
-    host.style.cssText = 'position: fixed; top: 50%; transform: translateY(-50%); z-index: 2147483647; touch-action: none; display: none';
+    host.style.cssText = 'position: absolute; top: 50%; transform: translateY(-50%); z-index: 2147483647; touch-action: none; display: none';
     document.documentElement.appendChild(host);
 
     const shadow = host.attachShadow({ mode: 'open' });
@@ -101,10 +101,10 @@ Author/source link: https://dazzleui.gumroad.com/l/dazzleiconsfree
             // 計算面板貼在目前「眼睛看得到的螢幕」的座標
             const margin = 12 * invScale;
             const panelX = currentConfig.side === 'left'
-                ? vv.offsetLeft + margin
-                : vv.offsetLeft + vv.width - margin;
+                ? vv.pageLeft + margin
+                : vv.pageLeft + vv.width - margin;
 
-            const panelY = vv.offsetTop + vv.height * panelTopRatio;
+            const panelY = vv.pageTop + vv.height * panelTopRatio;
 
             // 使用 transform 固定尺寸與對齊基準點
             host.style.left = `${panelX}px`;

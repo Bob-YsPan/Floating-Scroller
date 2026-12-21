@@ -40,9 +40,9 @@
 
 ## Known Problems
 
-1.  The panel offset on Firefox after zooming up the page, needs to click on the blank of the page to restore the position. (Haven't found the solution)  
+1.  (Fixed in v1.0.3) The panel offset on Firefox after zooming up the page, needs to click on the blank of the page to restore the position.  
     ![Panel Offset Problem](README.md.d/Problem_Firefox_261220.gif)
-2.  Cannot scroll to the actual page top and bottom after zooming up on the mobile device.
+2.  Cannot scroll to the actual page top and bottom after zooming up on the mobile device. (Seems like related by `visualViewport`'s `offsetTop` value)
 
 ## Credits of the SVG icons
 
