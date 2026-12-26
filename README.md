@@ -12,8 +12,8 @@
 
 ## Install
 
-*   **Firefox** : Avaliable on [Firefox Add-Ons](https://addons.mozilla.org/zh-TW/firefox/addon/floating-scroller/) now:   
-*   **Chrome/Edge/Vivaldi...** : Use "Load unpacked" to load on Vivaldi Android, or drag the .crx on the release page to install on PC.
+*   **Firefox** : Avaliable on [Firefox Add-Ons](https://addons.mozilla.org/zh-TW/firefox/addon/floating-scroller/) now.   
+*   **Chrome/Edge/Vivaldi...** : Drag the .crx on the release page to install, or use "Load unpacked" to load on unsupported device.
 
 ## Usage
 
